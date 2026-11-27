@@ -57,14 +57,16 @@ Arrancá simple: **un solo proyecto con carpetas** (`Controllers`, `Models`, `Da
 
 ## 3. Modelo de datos
 
+Convención: **identificadores de código en inglés**; interfaz y comentarios en español.
+
 | Entidad | Campos principales |
 | --- | --- |
-| `User` | Id, Nombre, Email (único), PasswordHash |
-| `Group` | Id, Nombre, Tipo (individual / grupal), CreatedById, CreatedAt |
+| `User` | Id, Name, Email (único), PasswordHash |
+| `Group` | Id, Name, Type (pendiente: ¿se guarda o se deriva?), CreatedById, CreatedAt |
 | `GroupMember` | GroupId, UserId |
-| `Expense` | Id, GroupId, PaidById, Descripcion, Monto (`decimal`), Fecha |
-| `ExpenseSplit` | Id, ExpenseId, UserId, Monto (lo que le corresponde pagar a esa persona) |
-| `Payment` | Id, GroupId, FromUserId, ToUserId, Monto, Fecha |
+| `Expense` | Id, GroupId, PaidById, Description, Amount (`decimal`), Date |
+| `ExpenseSplit` | Id, ExpenseId, UserId, Amount (lo que le corresponde pagar a esa persona) |
+| `Payment` | Id, GroupId, FromUserId, ToUserId, Amount, Date |
 
 Reglas:
 
