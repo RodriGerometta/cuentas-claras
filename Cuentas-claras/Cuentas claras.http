@@ -1,0 +1,6 @@
+@Cuentas_claras_HostAddress = http://localhost:5108
+
+GET {{Cuentas_claras_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
