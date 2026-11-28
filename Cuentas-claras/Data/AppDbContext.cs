@@ -5,16 +5,27 @@ namespace CuentasClaras.Data
 {
     public class AppDbContext : DbContext
     {
-        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+        // 1) El constructor: cómo llega la configuración desde afuera
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+        {
+        }
 
+        // 2) Las tablas que EF conoce
         public DbSet<Group> Groups => Set<Group>();
         public DbSet<User> Users => Set<User>();
         public DbSet<GroupMember> GroupMembers => Set<GroupMember>();
 
+        // 3) Las reglas del esquema — va DENTRO de la clase, como un método más
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            // "Para GroupMember, la clave primaria es el PAR (GroupId, UserId)"
+            modelBuilder.Entity<GroupMember>()
+                .HasKey(m => new { m.GroupId, m.UserId });
 
+            // "Para User, índice ÚNICO en Email" → la BD rechaza repetidos
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.Email)
+                .IsUnique();
         }
     }
-
 }
