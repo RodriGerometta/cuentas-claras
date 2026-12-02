@@ -1,6 +1,6 @@
 # Cuentas Claras — App de gastos compartidos
 
-> Nombre provisorio, cambialo cuando quieras.
+> Nombre provisorio
 
 App para llevar los gastos de un mes, en pareja o en grupo. Cada persona crea su cuenta y sus **grupos**: individuales para lo que gasta por su cuenta (ej. `Rodrigo Diciembre`) o grupales para lo que se comparte (ej. `Gastos Diciembre`, invitando a la otra persona por link). La app muestra **quién le debe a quién y cuánto**, y se salda a fin de mes. Moneda: pesos argentinos (ARS).
 
@@ -51,7 +51,7 @@ Multi-moneda, adjuntar tickets, notificaciones, categorías avanzadas, exportar 
 | Frontend | React + TypeScript + Vite |
 | Infra | GitHub Actions; Docker Compose (al final del proyecto) |
 
-Arrancá simple: **un solo proyecto con carpetas** (`Controllers`, `Models`, `Data`, `Services`) más un proyecto de tests. Si más adelante sentís que hace falta separar en capas, lo refactorizás con un motivo concreto.
+Arrancá simple: **un solo proyecto con carpetas** (`Controllers`, `Models`, `Data`, `Services`)
 
 ---
 
