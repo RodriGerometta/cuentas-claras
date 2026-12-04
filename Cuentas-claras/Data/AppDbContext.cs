@@ -14,6 +14,8 @@ namespace CuentasClaras.Data
         public DbSet<Group> Groups => Set<Group>();
         public DbSet<User> Users => Set<User>();
         public DbSet<GroupMember> GroupMembers => Set<GroupMember>();
+        public DbSet<Expense> Expenses => Set<Expense>();
+        public DbSet<ExpenseSplit> ExpenseSplits => Set<ExpenseSplit>();
 
         // 3) Las reglas del esquema — va DENTRO de la clase, como un método más
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -26,6 +28,11 @@ namespace CuentasClaras.Data
             modelBuilder.Entity<User>()
                 .HasIndex(u => u.Email)
                 .IsUnique();
+            // "Para ExpenseSplit, la clave primaria es el PAR (ExpenseId, UserId)"
+            modelBuilder.Entity<ExpenseSplit>()
+                .HasKey(es => new { es.ExpenseId, es.UserId });
+
+
         }
     }
 }
